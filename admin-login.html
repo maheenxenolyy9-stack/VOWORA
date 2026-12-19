@@ -5,45 +5,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | VOWORA</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <section class="login-container">
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">V</span>
+        VOWORA<span class="logo-dot">.</span>
+    </a>
 
-        <div class="login-box">
+    <div class="nav-links">
+        <a href="index.html">Back to Home</a>
+    </div>
+</nav>
 
-            <div class="logo">
-                <span class="logo-icon">V</span>
-                VOWORA<span class="logo-dot">.</span>
-            </div>
+<section class="page-heading">
+    <p class="small-title">VOWORA MANAGEMENT</p>
+    <h1>Admin Login</h1>
+    <p>Sign in to manage booking inquiries.</p>
+</section>
 
-            <h1>Admin Login</h1>
-            <p>Welcome back! Please login.</p>
+<section class="planner-container">
+    <div class="planner-form">
+        <h2>Welcome Back</h2>
 
-            <form id="adminLoginForm">
+        <form id="adminLoginForm">
 
-                <label>Email Address</label>
-                <input type="email" id="adminEmail"
-                placeholder="Enter email" required>
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Enter admin email"
+                required
+            >
 
-                <label>Password</label>
-                <input type="password" id="adminPassword"
-                placeholder="Enter password" required>
+            <label>Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter password"
+                required
+            >
 
-                <button type="submit" class="gold-btn">
-                    Login
-                </button>
+            <button type="submit" class="gold-btn">
+                Login
+            </button>
 
-            </form>
+        </form>
 
-            <p id="loginMessage"></p>
+        <p id="loginMessage"></p>
 
-        </div>
+        <p class="small-title">
+            Demo Email: admin@vowora.com
+        </p>
 
-    </section>
+        <p class="small-title">
+            Demo Password: demo123
+        </p>
+    </div>
+</section>
 
-    <script src="js/main.js"></script>
+<footer>
+    <p>© 2026 VOWORA. Your wedding, your way.</p>
+</footer>
 
+<script src="main.js"></script>
 </body>
 </html>
