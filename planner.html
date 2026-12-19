@@ -1,1 +1,65 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Planner | VOWORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">V</span>
+            VOWORA<span class="logo-dot">.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="halls.html">Explore Halls</a>
+            <a href="planner.html">Wedding Planner</a>
+            <a href="booking.html">Bookings</a>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+        <p class="small-title">PLAN YOUR SPECIAL DAY</p>
+        <h1>Wedding Budget Planner</h1>
+        <p>Tell us about your wedding and estimate your budget.</p>
+    </section>
+
+    <section class="planner-container">
+
+        <div class="planner-form">
+            <h2>Your Wedding Details</h2>
+
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Number of Guests</label>
+            <input type="number" id="guests" placeholder="e.g. 300">
+
+            <label>Your Total Budget (PKR)</label>
+            <input type="number" id="budget" placeholder="e.g. 500000">
+
+            <label>Wedding Event</label>
+            <select id="event">
+                <option value="Mehndi">Mehndi</option>
+                <option value="Barat">Barat</option>
+                <option value="Walima">Walima</option>
+            </select>
+
+            <button class="gold-btn" onclick="calculateBudget()">
+                Calculate Budget
+            </button>
+
+            <div id="result"></div>
+        </div>
+
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
