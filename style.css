@@ -124,7 +124,7 @@ textarea {
     align-items: center;
     background:
         linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)),
-        url("../images/wedding-hero.jpg") center/cover no-repeat;
+        url("../wedding-hero.jpg") center/cover no-repeat;
     color: white;
 }
 
