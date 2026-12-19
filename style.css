@@ -482,3 +482,36 @@ footer a:hover {
         font-size: 12px;
     }
 }
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #45121b;
+    text-decoration: none;
+}
+
+.logo-symbol {
+    width: 48px;
+    height: 45px;
+    fill: none;
+    stroke: #c49a58;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    letter-spacing: -1px;
+}
+
+.logo-text small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
