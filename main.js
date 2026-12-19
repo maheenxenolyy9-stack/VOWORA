@@ -42,6 +42,7 @@ else {
         <p>Guests: ${guests}</p>
         <hr>
         <p>Hall Cost: Rs. ${hallCost.toLocaleString()}</p>
+        <p>Food Menu: Rs. ${foodPrice.toLocaleString()} per person</p>
         <p>Food Cost: Rs. ${foodCost.toLocaleString()}</p>
         <p>Decoration: Rs. ${decorationCost.toLocaleString()}</p>
         <h3>Total Estimated Cost: Rs. ${totalCost.toLocaleString()}</h3>
