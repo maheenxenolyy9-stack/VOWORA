@@ -1,81 +1,157 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Halls | VOWORA</title>
+    <title>Explore Wedding Halls | VOWORA</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">V</span>
-            VOWORA<span class="logo-dot">.</span>
-        </a>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">V</span>
+        VOWORA<span class="logo-dot">.</span>
+    </a>
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="halls.html">Explore Halls</a>
-            <a href="planner.html">Wedding Planner</a>
-            <a href="booking.html">Bookings</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="halls.html">Explore Halls</a>
+        <a href="planner.html">Wedding Planner</a>
+        <a href="booking.html">Bookings</a>
+    </div>
+</nav>
 
-    <section class="page-heading">
-        <p class="small-title">FIND YOUR PERFECT VENUE</p>
-        <h1>Explore Wedding Halls</h1>
-        <p>Discover venues for your special day.</p>
-        <div class="hall-filters">
+<!-- PAGE HEADING -->
+<section class="page-heading">
+    <p class="small-title">FIND YOUR PERFECT VENUE</p>
+    <h1>Explore Wedding Halls</h1>
+    <p>Discover demo wedding venues in Quetta.</p>
+</section>
+
+<!-- SEARCH AND FILTER -->
+<section class="search-container">
     <input
         type="text"
-        id="searchHall"
+        id="hallSearch"
         placeholder="Search wedding halls..."
     >
 
     <select id="budgetFilter">
         <option value="all">All Budgets</option>
-        <option value="100000">Under Rs. 100,000</option>
-        <option value="120000">Under Rs. 120,000</option>
-        <option value="150000">Under Rs. 150,000</option>
+        <option value="100000">Up to Rs. 100,000</option>
+        <option value="120000">Up to Rs. 120,000</option>
+        <option value="150000">Up to Rs. 150,000</option>
     </select>
-</div>
-    </section>
-
-    <section class="hall-container">
-
-    <div class="hall-card" data-price="150000">
-        <img src="wedding-hero.jpg">
-        <div class="hall-info">
-            <h2>Royal Palace Marquee</h2>
-            <p>Quetta • Demo Listing</p>
-            <h3>Rs. 150,000</h3>
-            <a href="booking.html" class="gold-btn">View Details</a>
-        </div>
-    </div>
-
-    <div class="hall-card" data-price="120000">
-        <img src="wedding-stage.jpg">
-        <div class="hall-info">
-            <h2>Golden Pearl Banquet</h2>
-            <p>Quetta • Demo Listing</p>
-            <h3>Rs. 120,000</h3>
-            <a href="booking.html" class="gold-btn">View Details</a>
-        </div>
-    </div>
-
-    <div class="hall-card" data-price="100000">
-        <img src="wedding-table.jpg">
-        <div class="hall-info">
-            <h2>Elegant Events Hall</h2>
-            <p>Quetta • Demo Listing</p>
-            <h3>Rs. 100,000</h3>
-            <a href="booking.html" class="gold-btn">View Details</a>
-        </div>
-    </div>
-
 </section>
 
+<!-- HALL LISTINGS -->
+<section class="halls-container">
+    <div class="hall-grid" id="hallGrid">
+
+        <!-- HALL 1 -->
+        <div class="hall-card" data-price="150000">
+            <img src="wedding-stage.jpg"
+                 alt="Wedding stage demo image">
+
+            <div class="hall-card-content">
+                <p class="small-title">QUETTA • DEMO LISTING</p>
+                <h3>Royal Palace Marquee</h3>
+                <p>Elegant wedding venue for special celebrations.</p>
+                <p class="hall-price">Rs. 150,000</p>
+
+                <a href="booking.html" class="gold-btn">
+                    Send Inquiry
+                </a>
+            </div>
+        </div>
+
+        <!-- HALL 2 -->
+        <div class="hall-card" data-price="120000">
+            <img src="wedding-table.jpg."
+                 alt="Wedding table demo image">
+
+            <div class="hall-card-content">
+                <p class="small-title">QUETTA • DEMO LISTING</p>
+                <h3>Golden Pearl Banquet</h3>
+                <p>A beautiful setting for memorable wedding events.</p>
+                <p class="hall-price">Rs. 120,000</p>
+
+                <a href="booking.html" class="gold-btn">
+                    Send Inquiry
+                </a>
+            </div>
+        </div>
+
+        <!-- HALL 3 -->
+        <div class="hall-card" data-price="100000">
+            <img src="wedding-food.jpg"
+                 alt="Wedding food demo image">
+
+            <div class="hall-card-content">
+                <p class="small-title">QUETTA • DEMO LISTING</p>
+                <h3>Elegant Events Hall</h3>
+                <p>A simple and stylish venue for wedding gatherings.</p>
+                <p class="hall-price">Rs. 100,000</p>
+
+                <a href="booking.html" class="gold-btn">
+                    Send Inquiry
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noHalls" style="display:none; text-align:center; padding:30px;">
+        No halls found. Try another search or budget.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>VOWORA<span class="logo-dot">.</span></h2>
+    <p>Your wedding, your way.</p>
+    <p>© 2026 VOWORA. Demo venue listings and prices.</p>
+</footer>
+
+<!-- SEARCH SCRIPT -->
+<script>
+const hallSearch = document.getElementById("hallSearch");
+const budgetFilter = document.getElementById("budgetFilter");
+const hallCards = document.querySelectorAll(".hall-card");
+const noHalls = document.getElementById("noHalls");
+
+function filterHalls() {
+    const searchText = hallSearch.value.toLowerCase().trim();
+    const maxBudget = budgetFilter.value;
+
+    let visibleCount = 0;
+
+    hallCards.forEach(function(card) {
+        const hallName = card.querySelector("h3").textContent.toLowerCase();
+        const price = Number(card.dataset.price);
+
+        const matchesName = hallName.includes(searchText);
+        const matchesBudget =
+            maxBudget === "all" || price <= Number(maxBudget);
+
+        if (matchesName && matchesBudget) {
+            card.style.display = "";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noHalls.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+hallSearch.addEventListener("input", filterHalls);
+budgetFilter.addEventListener("change", filterHalls);
+</script>
+
+<script src="main.js"></script>
 </body>
 </html>
-
