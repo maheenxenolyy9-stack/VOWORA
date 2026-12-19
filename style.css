@@ -515,3 +515,21 @@ footer a:hover {
     text-align: center;
 }
 
+
+/* FINAL IMAGE PATH FIX */
+.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,248,241,0.97) 0%,
+            rgba(255,248,241,0.88) 42%,
+            rgba(255,248,241,0.08) 100%
+        ),
+        url("wedding-hero.jpg") center/cover no-repeat;
+}
+
+/* Remove old boxed V styling */
+.logo-icon {
+    display: none;
+}
+
