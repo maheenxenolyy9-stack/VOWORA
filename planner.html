@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,77 +9,79 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">V</span>
-            VOWORA<span class="logo-dot">.</span>
-        </a>
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">V</span>
+        VOWORA<span class="logo-dot">.</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="halls.html">Explore Halls</a>
+        <a href="planner.html">Wedding Planner</a>
+        <a href="booking.html">Bookings</a>
+    </div>
+</nav>
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="halls.html">Explore Halls</a>
-            <a href="planner.html">Wedding Planner</a>
-            <a href="booking.html">Bookings</a>
-        </div>
-    </nav>
+<section class="page-heading">
+    <p class="small-title">PLAN YOUR SPECIAL DAY</p>
+    <h1>Wedding Budget Planner</h1>
+    <p>Plan your wedding expenses with our demo budget calculator.</p>
+</section>
 
-    <section class="page-heading">
-        <p class="small-title">PLAN YOUR SPECIAL DAY</p>
-        <h1>Wedding Budget Planner</h1>
-        <p>Tell us about your wedding and estimate your budget.</p>
-    </section>
+<section class="planner-container">
+    <div class="planner-form">
+        <h2>Your Wedding Details</h2>
 
-    <section class="planner-container">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
 
-        <div class="planner-form">
-            <h2>Your Wedding Details</h2>
+        <label>Number of Guests</label>
+        <input type="number" id="guests" min="1" placeholder="e.g. 300">
 
-            <label>Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name">
+        <label>Your Total Budget (PKR)</label>
+        <input type="number" id="budget" min="1" placeholder="e.g. 500000">
 
-            <label>Number of Guests</label>
-            <input type="number" id="guests" placeholder="e.g. 300">
+        <label>Wedding Event</label>
+        <select id="event">
+            <option value="Mehndi">Mehndi</option>
+            <option value="Barat">Barat</option>
+            <option value="Walima">Walima</option>
+        </select>
 
-            <label>Your Total Budget (PKR)</label>
-            <input type="number" id="budget" placeholder="e.g. 500000">
+        <label>Food Menu</label>
+        <select id="foodMenu">
+            <option value="800">Basic - Rs. 800 per person</option>
+            <option value="1200">Standard - Rs. 1,200 per person</option>
+            <option value="1800">Premium - Rs. 1,800 per person</option>
+        </select>
 
-            <label>Wedding Event</label>
-            <select id="event">
-                <option value="Mehndi">Mehndi</option>
-                <option value="Barat">Barat</option>
-                <option value="Walima">Walima</option>
-            </select>
-            <label>Food Menu</label>
-<select id="foodMenu">
-    <option value="800">Basic Menu - Rs. 800/person</option>
-    <option value="1200">Standard Menu - Rs. 1,200/person</option>
-    <option value="1800">Premium Menu - Rs. 1,800/person</option>
-</select>
+        <label>Decoration Package</label>
+        <select id="decoration">
+            <option value="30000">Basic - Rs. 30,000</option>
+            <option value="50000">Standard - Rs. 50,000</option>
+            <option value="80000">Premium - Rs. 80,000</option>
+        </select>
 
-            <button class="gold-btn" onclick="calculateBudget()">
-                Calculate Budget
-            </button>
+        <label>Extra Services</label>
+        <select id="extraServices">
+            <option value="0">No Extra Services</option>
+            <option value="20000">Photography - Rs. 20,000</option>
+            <option value="15000">Sound System - Rs. 15,000</option>
+            <option value="25000">Photography + Sound - Rs. 25,000</option>
+        </select>
 
-            <div id="result"></div>
-        </div>
+        <button class="gold-btn" type="button" onclick="calculateBudget()">
+            Calculate Budget
+        </button>
 
-    </section>
-    <label>Decoration Package</label>
-<select id="decoration">
-    <option value="30000">Basic - Rs. 30,000</option>
-    <option value="50000">Standard - Rs. 50,000</option>
-    <option value="80000">Premium - Rs. 80,000</option>
-</select>
-    <label>Extra Services</label>
+        <div id="result"></div>
+    </div>
+</section>
 
-<select id="extraServices">
-    <option value="0">No Extra Services</option>
-    <option value="20000">Photography - Rs. 20,000</option>
-    <option value="15000">Sound System - Rs. 15,000</option>
-    <option value="25000">Photography + Sound - Rs. 25,000</option>
-</select>
+<footer>
+    <p>© 2026 VOWORA. Your wedding, your way.</p>
+</footer>
 
-    <script src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
-
