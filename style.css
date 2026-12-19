@@ -1,7 +1,22 @@
 
-/* ================================
-   VOWORA - GLOBAL STYLING
-================================ */
+/* =================================
+   VOWORA - LUXURY WEDDING THEME
+   Cream, Gold & Maroon
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --cream: #fff8f1;
+    --ivory: #fffdf9;
+    --maroon: #641d29;
+    --dark-maroon: #45121b;
+    --gold: #c49a58;
+    --light-gold: #e8d3ad;
+    --text: #302326;
+    --muted: #817477;
+    --border: #eadfd5;
+}
 
 * {
     margin: 0;
@@ -9,66 +24,64 @@
     box-sizing: border-box;
 }
 
-:root {
-    --black: #171717;
-    --gold: #c5a253;
-    --light-gold: #e8d6a5;
-    --white: #ffffff;
-    --background: #f8f7f4;
-    --gray: #777777;
-    --border: #e8e5df;
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--black);
-    line-height: 1.6;
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
 }
 
-
-/* ================================
-   NAVBAR
-================================ */
+/* NAVBAR */
 
 .navbar {
-    background: var(--white);
-    min-height: 75px;
-    padding: 15px 7%;
+    background: var(--ivory);
+    min-height: 82px;
+    padding: 14px 7%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 600;
+    color: var(--dark-maroon);
+    letter-spacing: -1px;
 }
 
 .logo-icon {
-    background: var(--gold);
-    color: white;
-    padding: 7px 12px;
-    border-radius: 5px;
-    margin-right: 5px;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-family: 'Playfair Display', serif;
 }
 
 .logo-dot {
@@ -78,7 +91,7 @@ textarea {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 27px;
 }
 
 .nav-links a {
@@ -91,105 +104,99 @@ textarea {
     color: var(--gold);
 }
 
-
-/* ================================
-   BUTTONS
-================================ */
+/* BUTTONS */
 
 .gold-btn {
-    background: var(--gold);
+    display: inline-block;
+    background: var(--maroon);
     color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 5px;
+    border: 1px solid var(--maroon);
+    padding: 12px 24px;
+    border-radius: 30px;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 600;
     transition: 0.3s;
 }
 
 .gold-btn:hover {
-    background: #a8873e;
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark-maroon);
     transform: translateY(-2px);
 }
 
-
-/* ================================
-   HERO SECTION
-================================ */
+/* HERO */
 
 .hero {
-    min-height: 580px;
-    padding: 100px 8%;
+    min-height: 570px;
+    padding: 90px 8%;
     display: flex;
     align-items: center;
     background:
-        linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)),
+        linear-gradient(90deg,
+        rgba(255,248,241,0.97) 0%,
+        rgba(255,248,241,0.88) 42%,
+        rgba(255,248,241,0.08) 100%),
         url("../wedding-hero.jpg") center/cover no-repeat;
-    color: white;
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 600px;
 }
 
 .hero h1 {
-    font-size: 55px;
-    line-height: 1.2;
-    margin: 15px 0;
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.12;
+    color: var(--dark-maroon);
+    margin: 15px 0 20px;
 }
 
 .hero p {
     font-size: 17px;
     margin-bottom: 25px;
+    max-width: 490px;
 }
 
 .small-title {
     color: var(--gold);
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 2px;
 }
 
-
-/* ================================
-   PAGE HEADINGS
-================================ */
+/* PAGE HEADINGS */
 
 .page-heading {
     text-align: center;
-    padding: 65px 20px;
-    background: var(--white);
+    padding: 70px 20px;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
 }
 
 .page-heading h1 {
-    font-size: 38px;
-    margin: 10px 0;
+    font-size: 42px;
+    color: var(--dark-maroon);
+    margin: 12px 0;
 }
 
 .page-heading p {
-    color: var(--gray);
+    color: var(--muted);
 }
 
-
-/* ================================
-   GENERAL SECTIONS
-================================ */
-
-section {
-    scroll-margin-top: 90px;
-}
+/* GENERAL SECTIONS */
 
 .features,
 .stats-section,
 .intro-section {
-    padding: 65px 7%;
+    padding: 70px 7%;
     text-align: center;
 }
 
 .features h2,
 .intro-section h2 {
-    font-size: 30px;
-    margin-bottom: 30px;
+    color: var(--dark-maroon);
+    font-size: 34px;
+    margin: 12px 0 25px;
 }
 
 .feature-grid,
@@ -198,32 +205,31 @@ section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
-    margin-top: 30px;
+    margin-top: 35px;
 }
 
 .feature-card,
 .stat-card,
 .hall-card {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background: var(--ivory);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(75, 31, 34, 0.05);
 }
 
 .feature-card h3,
 .stat-card h3 {
-    margin-bottom: 10px;
+    color: var(--dark-maroon);
+    margin-bottom: 12px;
 }
 
 .stat-card h2 {
     color: var(--gold);
-    font-size: 30px;
+    font-size: 32px;
 }
 
-
-/* ================================
-   HALL CARDS
-================================ */
+/* HALL LISTINGS */
 
 .halls-container {
     padding: 50px 7%;
@@ -232,7 +238,12 @@ section {
 .hall-card {
     padding: 0;
     overflow: hidden;
-    text-align: left;
+    transition: 0.3s;
+}
+
+.hall-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(75, 31, 34, 0.1);
 }
 
 .hall-card img {
@@ -242,34 +253,34 @@ section {
 }
 
 .hall-card-content {
-    padding: 20px;
+    padding: 22px;
 }
 
 .hall-card h3 {
-    margin-bottom: 8px;
+    color: var(--dark-maroon);
+    margin: 8px 0;
+    font-size: 23px;
 }
 
 .hall-price {
-    color: var(--gold);
+    color: var(--maroon);
     font-size: 20px;
-    font-weight: bold;
+    font-weight: 700;
+    margin: 12px 0;
 }
 
 .hall-card p {
-    color: var(--gray);
-    margin: 8px 0;
+    color: var(--muted);
 }
 
-
-/* ================================
-   SEARCH AND FILTERS
-================================ */
+/* SEARCH AND FILTER */
 
 .search-container {
     padding: 25px 7%;
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
+    background: var(--cream);
 }
 
 .search-container input,
@@ -278,33 +289,32 @@ section {
     min-width: 200px;
 }
 
-
-/* ================================
-   FORMS AND PLANNER
-================================ */
+/* FORMS */
 
 .planner-container {
     max-width: 850px;
-    margin: 40px auto;
+    margin: 45px auto;
     padding: 0 20px;
 }
 
 .planner-form {
-    background: white;
+    background: var(--ivory);
     padding: 35px;
     margin-bottom: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(75, 31, 34, 0.05);
 }
 
 .planner-form h2 {
+    color: var(--dark-maroon);
     margin-bottom: 20px;
 }
 
 .planner-form label {
     display: block;
     margin: 15px 0 7px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .planner-form input,
@@ -315,9 +325,10 @@ section {
     width: 100%;
     padding: 13px;
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 7px;
     outline: none;
     background: white;
+    color: var(--text);
 }
 
 .planner-form input:focus,
@@ -334,21 +345,19 @@ section {
 #bookingResult,
 #loginMessage {
     margin-top: 25px;
-    padding: 15px;
-    border-radius: 6px;
+    padding: 16px;
+    border-radius: 8px;
     overflow-wrap: anywhere;
+    background: var(--cream);
 }
 
 #result h3,
 #bookingResult h3 {
-    color: var(--gold);
+    color: var(--maroon);
     margin: 12px 0;
 }
 
-
-/* ================================
-   ADMIN DASHBOARD
-================================ */
+/* ADMIN DASHBOARD */
 
 .admin-container {
     padding: 40px 7%;
@@ -362,13 +371,14 @@ section {
 }
 
 .admin-table {
-    background: white;
+    background: var(--ivory);
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .admin-table h2 {
+    color: var(--dark-maroon);
     margin-bottom: 20px;
 }
 
@@ -383,15 +393,14 @@ table {
     min-width: 650px;
 }
 
-th,
-td {
+th, td {
     padding: 14px;
     text-align: left;
     border-bottom: 1px solid var(--border);
 }
 
 th {
-    background: var(--black);
+    background: var(--maroon);
     color: white;
 }
 
@@ -399,30 +408,27 @@ td button {
     margin: 3px;
     padding: 8px 12px;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
 }
 
-
-/* ================================
-   FOOTER
-================================ */
+/* FOOTER */
 
 footer {
-    background: var(--black);
-    color: white;
+    background: var(--dark-maroon);
+    color: var(--cream);
     text-align: center;
-    padding: 25px 15px;
+    padding: 35px 15px;
     margin-top: 50px;
 }
 
+footer a:hover {
+    color: var(--light-gold);
+}
 
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
-
     .navbar {
         flex-direction: column;
         padding: 18px;
@@ -431,16 +437,17 @@ footer {
     .nav-links {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
+        gap: 13px;
     }
 
     .hero {
         min-height: 450px;
-        padding: 70px 7%;
+        padding: 65px 7%;
+        background-position: 60% center;
     }
 
     .hero h1 {
-        font-size: 36px;
+        font-size: 40px;
     }
 
     .feature-grid,
@@ -450,7 +457,7 @@ footer {
     }
 
     .page-heading h1 {
-        font-size: 29px;
+        font-size: 32px;
     }
 
     .planner-form {
@@ -468,7 +475,7 @@ footer {
     }
 
     .logo {
-        font-size: 22px;
+        font-size: 25px;
     }
 
     .nav-links a {
