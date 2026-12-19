@@ -214,3 +214,28 @@ if (adminLogout) {
         window.location.href = "admin-login.html";
     });
 }
+// CUSTOMER BOOKING HISTORY
+
+let myBookings = document.getElementById("myBookings");
+
+if (myBookings) {
+    let bookings = JSON.parse(
+        localStorage.getItem("voworaBookings")
+    ) || [];
+
+    if (bookings.length === 0) {
+        myBookings.innerHTML = "<p>No booking inquiries yet.</p>";
+    } else {
+        myBookings.innerHTML = bookings.map(function(booking) {
+            return `
+                <div class="stat-card">
+                    <h3>${booking.hall}</h3>
+                    <p>Event: ${booking.event || "Not specified"}</p>
+                    <p>Date: ${booking.date}</p>
+                    <p>Guests: ${booking.guests}</p>
+                    <p>Status: ${booking.status}</p>
+                </div>
+            `;
+        }).join("");
+    }
+}
