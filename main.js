@@ -9,7 +9,17 @@ function calculateBudget() {
     let guests = Number(document.getElementById("guests").value);
     let budget = Number(document.getElementById("budget").value);
     let event = document.getElementById("event").value;
-    let decorationCost = 50000;
+    let decorationCost;
+
+if (event === "Mehndi") {
+    decorationCost = 40000;
+} 
+else if (event === "Barat") {
+    decorationCost = 70000;
+} 
+else {
+    decorationCost = 50000;
+}
 
     let result = document.getElementById("result");
 
