@@ -26,3 +26,27 @@ function calculateBudget() {
         `;
     }
 }
+
+let bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+
+    bookingForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("customerName").value;
+        let hall = document.getElementById("hall").value;
+
+        document.getElementById("bookingResult").innerHTML = `
+            <h3>Inquiry Submitted!</h3>
+            Thank you, ${name}.<br>
+            Your selected hall: ${hall}<br>
+            This is a demo inquiry. No actual booking has been made.
+        `;
+
+        bookingForm.reset();
+
+    });
+
+}
