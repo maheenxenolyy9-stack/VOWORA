@@ -50,3 +50,62 @@ if (bookingForm) {
     });
 
 }
+
+function loadAdminDashboard() {
+
+    let bookings = JSON.parse(
+        localStorage.getItem("voworaBookings")
+    ) || [];
+
+    let list = document.getElementById("bookingList");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    let pending = 0;
+
+    bookings.forEach(function(booking, index) {
+
+        if (booking.status !== "Approved") {
+            pending++;
+        }
+
+        let row = document.createElement("tr");
+
+        [booking.name, booking.hall, booking.date,
+         booking.guests, booking.status].forEach(function(value) {
+            let cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        let actionCell = document.createElement("td");
+        let button = document.createElement("button");
+
+        button.textContent = "Approve";
+
+        button.addEventListener("click", function() {
+            bookings[index].status = "Approved";
+
+            localStorage.setItem(
+                "voworaBookings",
+                JSON.stringify(bookings)
+            );
+
+            loadAdminDashboard();
+        });
+
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+        list.appendChild(row);
+    });
+
+    document.getElementById("totalBookings").textContent = bookings.length;
+    document.getElementById("pendingBookings").textContent = pending;
+
+    document.getElementById("emptyMessage").style.display =
+        bookings.length === 0 ? "block" : "none";
+}
+
+loadAdminDashboard();
