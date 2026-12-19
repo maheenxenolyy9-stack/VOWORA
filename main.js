@@ -112,7 +112,13 @@ function loadAdminDashboard() {
                 JSON.stringify(bookings)
             );
 
-            loadAdminDashboard();
+            let isAdminPage = window.location.pathname.endsWith("admin.html");
+
+if (isAdminPage && sessionStorage.getItem("voworaAdmin") !== "true") {
+    window.location.replace("admin-login.html");
+} else {
+    loadAdminDashboard();
+}
         });
 
         actionCell.appendChild(button);
