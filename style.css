@@ -394,3 +394,70 @@ html {
 
 }
 
+
+.page-heading {
+    text-align: center;
+    padding: 70px 20px 40px;
+}
+
+.small-title {
+    color: #c6a15b;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.page-heading h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.hall-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    padding: 20px 7%;
+}
+
+.hall-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.hall-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.hall-info {
+    padding: 22px;
+}
+
+.hall-info h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.hall-info p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.hall-info h3 {
+    color: #b18b45;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.gold-btn {
+    display: inline-block;
+    background: #171717;
+    color: #c6a15b;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
