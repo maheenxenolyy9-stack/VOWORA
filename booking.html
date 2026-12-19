@@ -1,1 +1,79 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Inquiry | VOWORA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">V</span>
+            VOWORA<span class="logo-dot">.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="halls.html">Explore Halls</a>
+            <a href="planner.html">Wedding Planner</a>
+            <a href="booking.html">Bookings</a>
+        </div>
+    </nav>
+
+    <section class="page-heading">
+        <p class="small-title">LET'S MAKE IT SPECIAL</p>
+        <h1>Booking Inquiry</h1>
+        <p>Send us your wedding booking requirements.</p>
+    </section>
+
+    <section class="planner-container">
+        <div class="planner-form">
+
+            <h2>Booking Details</h2>
+
+            <form id="bookingForm">
+
+                <label>Your Name</label>
+                <input type="text" id="customerName" required placeholder="Enter your name">
+
+                <label>Email Address</label>
+                <input type="email" id="email" required placeholder="Enter your email">
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone" required placeholder="Enter phone number">
+
+                <label>Select Hall</label>
+                <select id="hall" required>
+                    <option value="">Choose a hall</option>
+                    <option>Royal Palace Marquee (Demo)</option>
+                    <option>Golden Pearl Banquet (Demo)</option>
+                    <option>Elegant Events Hall (Demo)</option>
+                </select>
+
+                <label>Wedding Date</label>
+                <input type="date" id="date" required>
+
+                <label>Number of Guests</label>
+                <input type="number" id="guestCount" required min="1" placeholder="e.g. 300">
+
+                <label>Additional Requirements</label>
+                <textarea id="message" rows="4" placeholder="Decoration, catering, etc."></textarea>
+
+                <button type="submit" class="gold-btn">
+                    Submit Inquiry
+                </button>
+
+            </form>
+
+            <div id="bookingResult"></div>
+
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
