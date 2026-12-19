@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,64 +9,69 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">V</span>
-            VOWORA<span class="logo-dot">.</span>
-        </a>
-        <div class="nav-links">
-            <a href="index.html">Visit Website</a>
-            <button id="adminLogout" class="gold-btn">Logout</button>
-        </div>
-    </nav>
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">V</span>
+        VOWORA<span class="logo-dot">.</span>
+    </a>
 
-    <section class="page-heading">
-        <p class="small-title">VOWORA MANAGEMENT</p>
-        <h1>Admin Dashboard</h1>
-        <p>Manage your wedding booking inquiries.</p>
-    </section>
+    <div class="nav-links">
+        <a href="index.html">Visit Website</a>
+        <button id="adminLogout" class="gold-btn" type="button">Logout</button>
+    </div>
+</nav>
 
-    <section class="admin-container">
+<section class="page-heading">
+    <p class="small-title">VOWORA MANAGEMENT</p>
+    <h1>Admin Dashboard</h1>
+    <p>Manage wedding booking inquiries.</p>
+</section>
 
-        <div class="admin-stats">
-            <div class="stat-card">
-                <h3>Total Inquiries</h3>
-                <h2 id="totalBookings">0</h2>
-            </div>
+<section class="admin-container">
 
-            <div class="stat-card">
-                <h3>Pending Inquiries</h3>
-                <h2 id="pendingBookings">0</h2>
-            </div>
+    <div class="admin-stats">
+        <div class="stat-card">
+            <h3>Total Inquiries</h3>
+            <h2 id="totalBookings">0</h2>
         </div>
 
-        <div class="admin-table">
-            <h2>Booking Inquiries</h2>
+        <div class="stat-card">
+            <h3>Pending Inquiries</h3>
+            <h2 id="pendingBookings">0</h2>
+        </div>
+    </div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Hall</th>
-                            <th>Event</th>
-                            <th>Date</th>
-                            <th>Guests</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+    <div class="admin-table">
+        <h2>Booking Inquiries</h2>
 
-                    <tbody id="bookingList">
-                    </tbody>
-                </table>
-            </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Hall</th>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Guests</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-            <p id="emptyMessage">No booking inquiries yet.</p>
+                <tbody id="bookingList"></tbody>
+            </table>
         </div>
 
-    </section>
+        <p id="emptyMessage">No booking inquiries yet.</p>
+    </div>
 
-    <script src="main.js"></script>
+</section>
+
+<footer>
+    <p>© 2026 VOWORA. Your wedding, your way.</p>
+</footer>
+
+<script src="main.js"></script>
 </body>
 </html>
+
