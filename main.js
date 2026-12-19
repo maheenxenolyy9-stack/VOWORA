@@ -1,3 +1,4 @@
+
 console.log("Welcome to VOWORA!");
 console.log("Your wedding, your way.");
 
@@ -6,47 +7,72 @@ console.log("Your wedding, your way.");
 // ================================
 
 function calculateBudget() {
-    let name = document.getElementById("name").value;
-    let guests = Number(document.getElementById("guests").value);
-    let budget = Number(document.getElementById("budget").value);
-    let event = document.getElementById("event").value;
+    const name = document.getElementById("name")?.value.trim();
+    const guests = Number(document.getElementById("guests")?.value);
+    const budget = Number(document.getElementById("budget")?.value);
+    const event = document.getElementById("event")?.value;
 
-    let foodPrice = Number(document.getElementById("foodMenu").value);
-    let decorationCost = Number(document.getElementById("decoration").value);
-    let extraCost = Number(document.getElementById("extraServices").value);
+    const foodPrice = Number(document.getElementById("foodMenu")?.value);
+    const decorationCost = Number(document.getElementById("decoration")?.value);
+    const extraCost = Number(document.getElementById("extraServices")?.value);
 
-    let result = document.getElementById("result");
+    const result = document.getElementById("result");
 
-    if (name.trim() === "" || guests <= 0 || budget <= 0) {
-        result.innerHTML = "Please fill all details correctly.";
+    if (!result) return;
+
+    if (!name || guests <= 0 || budget <= 0) {
+        result.textContent = "Please fill all details correctly.";
         return;
     }
 
-    let hallCost = 100000;
-    let foodCost = guests * foodPrice;
-
-    let totalCost = hallCost + foodCost + decorationCost + extraCost;
-    let remaining = budget - totalCost;
+    const hallCost = 100000;
+    const foodCost = guests * foodPrice;
+    const totalCost = hallCost + foodCost + decorationCost + extraCost;
+    const remaining = budget - totalCost;
 
     result.innerHTML = `
         <h3>Budget Summary</h3>
-        <p>Name: ${name}</p>
-        <p>Event: ${event}</p>
+        <p>Name: ${escapeHTML(name)}</p>
+        <p>Event: ${escapeHTML(event)}</p>
         <p>Guests: ${guests}</p>
         <hr>
         <p>Hall Cost: Rs. ${hallCost.toLocaleString()}</p>
-        <p>Food Menu: Rs. ${foodPrice.toLocaleString()} per person</p>
         <p>Food Cost: Rs. ${foodCost.toLocaleString()}</p>
-        <p>Decoration Cost: Rs. ${decorationCost.toLocaleString()}</p>
+        <p>Decoration: Rs. ${decorationCost.toLocaleString()}</p>
         <p>Extra Services: Rs. ${extraCost.toLocaleString()}</p>
         <h3>Total Estimated Cost: Rs. ${totalCost.toLocaleString()}</h3>
         <h3>
             ${remaining >= 0
                 ? "Remaining Budget: Rs. " + remaining.toLocaleString()
-                : "Over Budget: Rs. " + Math.abs(remaining).toLocaleString()
-            }
+                : "Over Budget: Rs. " + Math.abs(remaining).toLocaleString()}
         </h3>
+        <p>These are demo estimates, not confirmed prices.</p>
     `;
+}
+
+
+// ================================
+// HELPER FUNCTIONS
+// ================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function getBookings() {
+    return JSON.parse(localStorage.getItem("voworaBookings")) || [];
+}
+
+function saveBookings(bookings) {
+    localStorage.setItem("voworaBookings", JSON.stringify(bookings));
 }
 
 
@@ -54,52 +80,73 @@ function calculateBudget() {
 // BOOKING INQUIRY
 // ================================
 
-let bookingForm = document.getElementById("bookingForm");
+const bookingForm = document.getElementById("bookingForm");
 
 if (bookingForm) {
     bookingForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        let name = document.getElementById("customerName").value;
-        let hall = document.getElementById("hall").value;
-        let eventType = document.getElementById("bookingEvent").value;
-        let date = document.getElementById("date").value;
-        let guests = document.getElementById("guestCount").value;
-
-        let booking = {
-            name: name,
-            hall: hall,
-            event: eventType,
-            date: date,
-            guests: guests,
+        const booking = {
+            name: document.getElementById("customerName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            hall: document.getElementById("hall").value,
+            event: document.getElementById("bookingEvent").value,
+            date: document.getElementById("date").value,
+            guests: document.getElementById("guestCount").value,
             status: "Pending"
         };
 
-        let bookings = JSON.parse(
-            localStorage.getItem("voworaBookings")
-        ) || [];
-
+        const bookings = getBookings();
         bookings.push(booking);
-
-        localStorage.setItem(
-            "voworaBookings",
-            JSON.stringify(bookings)
-        );
+        saveBookings(bookings);
 
         document.getElementById("bookingResult").innerHTML = `
             <h3>Inquiry Submitted!</h3>
-            <p>Thank you, ${name}.</p>
-            <p>Selected Hall: ${hall}</p>
-            <p>Event: ${eventType}</p>
-            <p>Date: ${date}</p>
-            <p>Guests: ${guests}</p>
+            <p>Thank you, ${escapeHTML(booking.name)}.</p>
+            <p>Hall: ${escapeHTML(booking.hall)}</p>
+            <p>Event: ${escapeHTML(booking.event)}</p>
+            <p>Date: ${escapeHTML(booking.date)}</p>
+            <p>Guests: ${escapeHTML(booking.guests)}</p>
             <p>Status: Pending</p>
             <p>This is a demo inquiry. No actual booking has been made.</p>
         `;
 
         bookingForm.reset();
+        loadBookingHistory();
     });
 }
+
+
+// ================================
+// CUSTOMER BOOKING HISTORY
+// ================================
+
+function loadBookingHistory() {
+    const myBookings = document.getElementById("myBookings");
+    if (!myBookings) return;
+
+    const bookings = getBookings();
+
+    if (bookings.length === 0) {
+        myBookings.innerHTML = "<p>No booking inquiries yet.</p>";
+        return;
+    }
+
+    myBookings.innerHTML = bookings.map(function(booking) {
+        return `
+            <div class="stat-card">
+                <h3>${escapeHTML(booking.hall)}</h3>
+                <p>Event: ${escapeHTML(booking.event)}</p>
+                <p>Date: ${escapeHTML(booking.date)}</p>
+                <p>Guests: ${escapeHTML(booking.guests)}</p>
+                <p>Status: ${escapeHTML(booking.status)}</p>
+            </div>
+        `;
+    }).join("");
+}
+
+loadBookingHistory();
 
 
 // ================================
@@ -107,56 +154,56 @@ if (bookingForm) {
 // ================================
 
 function loadAdminDashboard() {
-    let bookings = JSON.parse(
-        localStorage.getItem("voworaBookings")
-    ) || [];
-
-    let list = document.getElementById("bookingList");
-
+    const list = document.getElementById("bookingList");
     if (!list) return;
 
+    const bookings = getBookings();
     list.innerHTML = "";
 
     let pending = 0;
 
     bookings.forEach(function(booking, index) {
-        if (booking.status !== "Approved") {
-            pending++;
-        }
+        if (booking.status === "Pending") pending++;
 
-        let row = document.createElement("tr");
+        const row = document.createElement("tr");
 
-       [
-    booking.name,
-    booking.hall,
-    booking.event,
-    booking.date,
-    booking.guests,
-    booking.status
-]
-        .forEach(function(value) {
-            let cell = document.createElement("td");
+        [
+            booking.name,
+            booking.hall,
+            booking.event,
+            booking.date,
+            booking.guests,
+            booking.status
+        ].forEach(function(value) {
+            const cell = document.createElement("td");
             cell.textContent = value || "-";
             row.appendChild(cell);
         });
 
-        let actionCell = document.createElement("td");
-        let button = document.createElement("button");
+        const actionCell = document.createElement("td");
 
-        button.textContent = "Approve";
+        if (booking.status === "Pending") {
+            const approveButton = document.createElement("button");
+            approveButton.textContent = "Approve";
+            approveButton.className = "gold-btn";
 
-        button.addEventListener("click", function() {
-            bookings[index].status = "Approved";
+            approveButton.addEventListener("click", function() {
+                updateBookingStatus(index, "Approved");
+            });
 
-            localStorage.setItem(
-                "voworaBookings",
-                JSON.stringify(bookings)
-            );
+            const rejectButton = document.createElement("button");
+            rejectButton.textContent = "Reject";
 
-            loadAdminDashboard();
-        });
+            rejectButton.addEventListener("click", function() {
+                updateBookingStatus(index, "Rejected");
+            });
 
-        actionCell.appendChild(button);
+            actionCell.appendChild(approveButton);
+            actionCell.appendChild(rejectButton);
+        } else {
+            actionCell.textContent = "No Action";
+        }
+
         row.appendChild(actionCell);
         list.appendChild(row);
     });
@@ -168,9 +215,23 @@ function loadAdminDashboard() {
         bookings.length === 0 ? "block" : "none";
 }
 
+function updateBookingStatus(index, status) {
+    const bookings = getBookings();
 
-// Protect Admin Dashboard
-let isAdminPage = window.location.pathname.endsWith("admin.html");
+    if (!bookings[index]) return;
+
+    bookings[index].status = status;
+    saveBookings(bookings);
+
+    loadAdminDashboard();
+}
+
+
+// ================================
+// ADMIN PAGE PROTECTION
+// ================================
+
+const isAdminPage = window.location.pathname.endsWith("admin.html");
 
 if (isAdminPage && sessionStorage.getItem("voworaAdmin") !== "true") {
     window.location.replace("admin-login.html");
@@ -183,14 +244,14 @@ if (isAdminPage && sessionStorage.getItem("voworaAdmin") !== "true") {
 // ADMIN LOGIN
 // ================================
 
-let adminLoginForm = document.getElementById("adminLoginForm");
+const adminLoginForm = document.getElementById("adminLoginForm");
 
 if (adminLoginForm) {
     adminLoginForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        let email = document.getElementById("adminEmail").value;
-        let password = document.getElementById("adminPassword").value;
+        const email = document.getElementById("adminEmail").value;
+        const password = document.getElementById("adminPassword").value;
 
         if (email === "admin@vowora.com" && password === "demo123") {
             sessionStorage.setItem("voworaAdmin", "true");
@@ -207,7 +268,7 @@ if (adminLoginForm) {
 // ADMIN LOGOUT
 // ================================
 
-let adminLogout = document.getElementById("adminLogout");
+const adminLogout = document.getElementById("adminLogout");
 
 if (adminLogout) {
     adminLogout.addEventListener("click", function() {
@@ -215,28 +276,4 @@ if (adminLogout) {
         window.location.href = "admin-login.html";
     });
 }
-// CUSTOMER BOOKING HISTORY
 
-let myBookings = document.getElementById("myBookings");
-
-if (myBookings) {
-    let bookings = JSON.parse(
-        localStorage.getItem("voworaBookings")
-    ) || [];
-
-    if (bookings.length === 0) {
-        myBookings.innerHTML = "<p>No booking inquiries yet.</p>";
-    } else {
-        myBookings.innerHTML = bookings.map(function(booking) {
-            return `
-                <div class="stat-card">
-                    <h3>${booking.hall}</h3>
-                    <p>Event: ${booking.event || "Not specified"}</p>
-                    <p>Date: ${booking.date}</p>
-                    <p>Guests: ${booking.guests}</p>
-                    <p>Status: ${booking.status}</p>
-                </div>
-            `;
-        }).join("");
-    }
-}
