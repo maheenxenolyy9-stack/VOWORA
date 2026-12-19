@@ -526,3 +526,44 @@ html {
     color: #94702f;
     line-height: 1.7;
 }
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .hall-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .hall-filters {
+        flex-direction: column;
+    }
+
+    .hall-filters input,
+    .hall-filters select {
+        width: 100%;
+    }
+
+    .planner-form {
+        padding: 20px;
+    }
+}
