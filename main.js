@@ -1,4 +1,3 @@
-
 console.log("Welcome to VOWORA!");
 console.log("Your wedding, your way.");
 
@@ -127,13 +126,15 @@ function loadAdminDashboard() {
 
         let row = document.createElement("tr");
 
-        [
-            booking.name,
-            booking.hall,
-            booking.date,
-            booking.guests,
-            booking.status
-        ].forEach(function(value) {
+       [
+    booking.name,
+    booking.hall,
+    booking.event,
+    booking.date,
+    booking.guests,
+    booking.status
+]
+        .forEach(function(value) {
             let cell = document.createElement("td");
             cell.textContent = value || "-";
             row.appendChild(cell);
