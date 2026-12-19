@@ -162,3 +162,11 @@ if (adminLoginForm) {
     });
 
 }
+let adminLogout = document.getElementById("adminLogout");
+
+if (adminLogout) {
+    adminLogout.addEventListener("click", function() {
+        sessionStorage.removeItem("voworaAdmin");
+        window.location.href = "admin-login.html";
+    });
+}
