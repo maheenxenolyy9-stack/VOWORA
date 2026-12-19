@@ -506,3 +506,23 @@ html {
     margin-top: 25px;
     line-height: 1.8;
 }
+
+.planner-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.planner-form form button {
+    width: 100%;
+}
+
+#bookingResult {
+    margin-top: 20px;
+    color: #94702f;
+    line-height: 1.7;
+}
