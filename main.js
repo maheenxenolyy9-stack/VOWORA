@@ -128,3 +128,31 @@ function loadAdminDashboard() {
 }
 
 loadAdminDashboard();
+
+let adminLoginForm = document.getElementById("adminLoginForm");
+
+if (adminLoginForm) {
+
+    adminLoginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let email = document.getElementById("adminEmail").value;
+        let password = document.getElementById("adminPassword").value;
+
+        if (email === "admin@vowora.com" && password === "demo123") {
+
+            sessionStorage.setItem("voworaAdmin", "true");
+
+            window.location.href = "admin.html";
+
+        } else {
+
+            document.getElementById("loginMessage").textContent =
+                "Invalid email or password!";
+
+        }
+
+    });
+
+}
