@@ -461,3 +461,48 @@ html {
     border-radius: 5px;
 }
 
+
+.planner-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.planner-form {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-radius: 12px;
+}
+
+.planner-form h2 {
+    margin-bottom: 25px;
+}
+
+.planner-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.planner-form input,
+.planner-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.planner-form button {
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 25px;
+    line-height: 1.8;
+}
