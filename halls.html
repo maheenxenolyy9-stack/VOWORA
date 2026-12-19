@@ -9,22 +9,18 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar">
-    
-<a href="index.html" class="logo">
-    <svg class="logo-symbol" viewBox="0 0 90 70">
-        <circle cx="34" cy="39" r="22"/>
-        <circle cx="56" cy="39" r="22"/>
-        <path d="M45 20 C37 10 27 20 45 34 C63 20 53 10 45 20Z"/>
-    </svg>
-    <span class="logo-text">
-        VOWORA
-        <small>YOUR WEDDING, YOUR WAY</small>
-    </span>
-</a>
-
-
+    <a href="index.html" class="logo">
+        <svg class="logo-symbol" viewBox="0 0 90 70">
+            <circle cx="34" cy="39" r="22"/>
+            <circle cx="56" cy="39" r="22"/>
+            <path d="M45 20 C37 10 27 20 45 34 C63 20 53 10 45 20Z"/>
+        </svg>
+        <span class="logo-text">
+            VOWORA
+            <small>YOUR WEDDING, YOUR WAY</small>
+        </span>
+    </a>
     <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="halls.html">Explore Halls</a>
@@ -33,20 +29,14 @@
     </div>
 </nav>
 
-<!-- PAGE HEADING -->
 <section class="page-heading">
     <p class="small-title">FIND YOUR PERFECT VENUE</p>
     <h1>Explore Wedding Halls</h1>
     <p>Discover demo wedding venues in Quetta.</p>
 </section>
 
-<!-- SEARCH AND FILTER -->
 <section class="search-container">
-    <input
-        type="text"
-        id="hallSearch"
-        placeholder="Search wedding halls..."
-    >
+    <input type="text" id="hallSearch" placeholder="Search wedding halls...">
 
     <select id="budgetFilter">
         <option value="all">All Budgets</option>
@@ -56,58 +46,39 @@
     </select>
 </section>
 
-<!-- HALL LISTINGS -->
 <section class="halls-container">
-    <div class="hall-grid" id="hallGrid">
+    <div class="hall-grid">
 
-        <!-- HALL 1 -->
         <div class="hall-card" data-price="150000">
-            <img src="wedding-stage.jpg"
-                 alt="Wedding stage demo image">
-
+            <img src="wedding-stage.jpg" alt="Demo wedding stage">
             <div class="hall-card-content">
                 <p class="small-title">QUETTA • DEMO LISTING</p>
                 <h3>Royal Palace Marquee</h3>
                 <p>Elegant wedding venue for special celebrations.</p>
                 <p class="hall-price">Rs. 150,000</p>
-
-                <a href="booking.html" class="gold-btn">
-                    Send Inquiry
-                </a>
+                <a href="booking.html" class="gold-btn">Send Inquiry</a>
             </div>
         </div>
 
-        <!-- HALL 2 -->
         <div class="hall-card" data-price="120000">
-            <img src="wedding-table.jpg."
-                 alt="Wedding table demo image">
-
+            <img src="wedding-table.jpg" alt="Demo wedding table">
             <div class="hall-card-content">
                 <p class="small-title">QUETTA • DEMO LISTING</p>
                 <h3>Golden Pearl Banquet</h3>
                 <p>A beautiful setting for memorable wedding events.</p>
                 <p class="hall-price">Rs. 120,000</p>
-
-                <a href="booking.html" class="gold-btn">
-                    Send Inquiry
-                </a>
+                <a href="booking.html" class="gold-btn">Send Inquiry</a>
             </div>
         </div>
 
-        <!-- HALL 3 -->
         <div class="hall-card" data-price="100000">
-            <img src="wedding-food.jpg"
-                 alt="Wedding food demo image">
-
+            <img src="wedding-food.jpg" alt="Demo wedding food">
             <div class="hall-card-content">
                 <p class="small-title">QUETTA • DEMO LISTING</p>
                 <h3>Elegant Events Hall</h3>
-                <p>A simple and stylish venue for wedding gatherings.</p>
+                <p>A stylish venue for wedding gatherings.</p>
                 <p class="hall-price">Rs. 100,000</p>
-
-                <a href="booking.html" class="gold-btn">
-                    Send Inquiry
-                </a>
+                <a href="booking.html" class="gold-btn">Send Inquiry</a>
             </div>
         </div>
 
@@ -118,14 +89,12 @@
     </p>
 </section>
 
-<!-- FOOTER -->
 <footer>
     <h2>VOWORA<span class="logo-dot">.</span></h2>
     <p>Your wedding, your way.</p>
-    <p>© 2026 VOWORA. Demo venue listings and prices.</p>
+    <p>© 2026 VOWORA. Demo listings and prices.</p>
 </footer>
 
-<!-- SEARCH SCRIPT -->
 <script>
 const hallSearch = document.getElementById("hallSearch");
 const budgetFilter = document.getElementById("budgetFilter");
@@ -135,23 +104,19 @@ const noHalls = document.getElementById("noHalls");
 function filterHalls() {
     const searchText = hallSearch.value.toLowerCase().trim();
     const maxBudget = budgetFilter.value;
-
     let visibleCount = 0;
 
     hallCards.forEach(function(card) {
-        const hallName = card.querySelector("h3").textContent.toLowerCase();
+        const name = card.querySelector("h3").textContent.toLowerCase();
         const price = Number(card.dataset.price);
 
-        const matchesName = hallName.includes(searchText);
+        const matchesName = name.includes(searchText);
         const matchesBudget =
             maxBudget === "all" || price <= Number(maxBudget);
 
-        if (matchesName && matchesBudget) {
-            card.style.display = "";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
+        card.style.display = matchesName && matchesBudget ? "" : "none";
+
+        if (matchesName && matchesBudget) visibleCount++;
     });
 
     noHalls.style.display = visibleCount === 0 ? "block" : "none";
