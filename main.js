@@ -36,7 +36,7 @@ function calculateBudget() {
         <p>Hall Cost: Rs. ${hallCost.toLocaleString()}</p>
         <p>Food Menu: Rs. ${foodPrice.toLocaleString()} per person</p>
         <p>Food Cost: Rs. ${foodCost.toLocaleString()}</p>
-        <p>Decoration: Rs. ${decorationCost.toLocaleString()}</p>
+        <p>Decoration Cost: Rs. ${decorationCost.toLocaleString()}</p>
         <h3>Total Estimated Cost: Rs. ${totalCost.toLocaleString()}</h3>
         <h3>${remaining >= 0
             ? "Remaining Budget: Rs. " + remaining.toLocaleString()
