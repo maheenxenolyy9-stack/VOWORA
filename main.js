@@ -44,6 +44,25 @@ if (bookingForm) {
             Your selected hall: ${hall}<br>
             This is a demo inquiry. No actual booking has been made.
         `;
+          
+let booking = {
+    name: name,
+    hall: hall,
+    date: document.getElementById("date").value,
+    guests: document.getElementById("guestCount").value,
+    status: "Pending"
+};
+
+let bookings = JSON.parse(
+    localStorage.getItem("voworaBookings")
+) || [];
+
+bookings.push(booking);
+
+localStorage.setItem(
+    "voworaBookings",
+    JSON.stringify(bookings)
+);
 
         bookingForm.reset();
 
