@@ -26,41 +26,55 @@
         <p class="small-title">FIND YOUR PERFECT VENUE</p>
         <h1>Explore Wedding Halls</h1>
         <p>Discover venues for your special day.</p>
+        <div class="hall-filters">
+    <input
+        type="text"
+        id="searchHall"
+        placeholder="Search wedding halls..."
+    >
+
+    <select id="budgetFilter">
+        <option value="all">All Budgets</option>
+        <option value="100000">Under Rs. 100,000</option>
+        <option value="120000">Under Rs. 120,000</option>
+        <option value="150000">Under Rs. 150,000</option>
+    </select>
+</div>
     </section>
 
     <section class="hall-container">
 
-        <div class="hall-card">
-            <img src="wedding-hero.jpg.jpeg" alt="Wedding hall">
-            <div class="hall-info">
-                <h2>Royal Palace Marquee</h2>
-                <p>Quetta • Demo Listing</p>
-                <h3>Starting from Rs. 150,000</h3>
-                <a href="booking.html" class="gold-btn">View Details</a>
-            </div>
+    <div class="hall-card" data-price="150000">
+        <img src="wedding-hero.jpg">
+        <div class="hall-info">
+            <h2>Royal Palace Marquee</h2>
+            <p>Quetta • Demo Listing</p>
+            <h3>Rs. 150,000</h3>
+            <a href="booking.html" class="gold-btn">View Details</a>
         </div>
+    </div>
 
-        <div class="hall-card">
-            <img src="wedding-stage.jpg.jpeg" alt="Wedding stage">
-            <div class="hall-info">
-                <h2>Golden Pearl Banquet</h2>
-                <p>Quetta • Demo Listing</p>
-                <h3>Starting from Rs. 120,000</h3>
-                <a href="booking.html" class="gold-btn">View Details</a>
-            </div>
+    <div class="hall-card" data-price="120000">
+        <img src="wedding-stage.jpg">
+        <div class="hall-info">
+            <h2>Golden Pearl Banquet</h2>
+            <p>Quetta • Demo Listing</p>
+            <h3>Rs. 120,000</h3>
+            <a href="booking.html" class="gold-btn">View Details</a>
         </div>
+    </div>
 
-        <div class="hall-card">
-            <img src="wedding-table.jpg.jpeg" alt="Wedding table">
-            <div class="hall-info">
-                <h2>Elegant Events Hall</h2>
-                <p>Quetta • Demo Listing</p>
-                <h3>Starting from Rs. 100,000</h3>
-                <a href="booking.html" class="gold-btn">View Details</a>
-            </div>
+    <div class="hall-card" data-price="100000">
+        <img src="wedding-table.jpg">
+        <div class="hall-info">
+            <h2>Elegant Events Hall</h2>
+            <p>Quetta • Demo Listing</p>
+            <h3>Rs. 100,000</h3>
+            <a href="booking.html" class="gold-btn">View Details</a>
         </div>
+    </div>
 
-    </section>
+</section>
 
 </body>
 </html>
