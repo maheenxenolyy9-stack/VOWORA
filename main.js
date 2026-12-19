@@ -23,8 +23,11 @@ function calculateBudget() {
     let hallCost = 100000;
     let foodCost = guests * 1200;
     let decorationCost = 50000;
-
+    let extraCost = Number(
+    document.getElementById("extraServices").value
+);
     let totalCost = hallCost + foodCost + decorationCost;
+    totalCost += extraCost;
     let remaining = budget - totalCost;
 
     result.innerHTML = `
@@ -37,6 +40,7 @@ function calculateBudget() {
         <p>Food Menu: Rs. ${foodPrice.toLocaleString()} per person</p>
         <p>Food Cost: Rs. ${foodCost.toLocaleString()}</p>
         <p>Decoration Cost: Rs. ${decorationCost.toLocaleString()}</p>
+        <p>Extra Services: Rs. ${extraCost.toLocaleString()}</p>
         <h3>Total Estimated Cost: Rs. ${totalCost.toLocaleString()}</h3>
         <h3>${remaining >= 0
             ? "Remaining Budget: Rs. " + remaining.toLocaleString()
